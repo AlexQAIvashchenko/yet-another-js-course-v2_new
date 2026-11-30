@@ -1,3 +1,4 @@
+const { set, reject } = require('lodash');
 const { promise1, promise2 } = require('../utils/utilPromises');
 
 /**
@@ -15,7 +16,9 @@ const { promise1, promise2 } = require('../utils/utilPromises');
  */
 
 // enter your code here
-let promiseResolve;
+const promiseResolve = () => {
+  return Promise.resolve('Resolved!');
+};
 
 /**
  * Level - Easy
@@ -24,7 +27,9 @@ let promiseResolve;
  */
 
 // enter your code here
-let promiseReject;
+let promiseReject = () => {
+  return Promise.reject('Rejected!');
+};
 
 /**
  * Level - Easy
@@ -48,10 +53,14 @@ let promiseReject;
  * if someFuncWithParam = (resultOfTheAsyncFunc) => console.log(`Result = ${resultOfTheAsyncFunc}`);
  */
 
-let someFuncWithParam = (resultOfTheAsyncFunc) => console.log(`Result = ${resultOfTheAsyncFunc}`);
+const delayedGreetingPromise = (name) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 1000, `Hello, ${name}!`);
+  });
 
-// enter your code below
-let delayedGreetingPromise;
+delayedGreetingPromise('Bob').then((result) => {
+  console.log(`Result = ${result}`);
+});
 
 /**
  * Level - Easy
@@ -62,7 +71,22 @@ let delayedGreetingPromise;
  */
 
 // enter your code here
-let fullPromise;
+let fullPromise = (param) => {
+  return new Promise((resolve, reject) => {
+    if (param === true) {
+      resolve('Resolved!');
+    } else if (param === false) {
+      reject('Rejected!');
+    }
+  });
+};
+
+fullPromise(true)
+  .then((result) => console.log(result));
+
+fullPromise(false)
+  .catch((error) => console.log(error));
+
 
 /**
  * Level - Easy
@@ -78,13 +102,18 @@ let fullPromise;
  */
 
 // enter your code here
-let task1Func;
+let task1Func = () => {
+  return promise1().then((result) => {
+    return `${result} was resolved successfully`;
+  });
+};
+
+task1Func().then((result) => console.log(result));
 
 module.exports = {
   promiseResolve,
   promiseReject,
   fullPromise,
   task1Func,
-  delayedGreetingPromise,
-  someFuncWithParam,
+  delayedGreetingPromise
 };

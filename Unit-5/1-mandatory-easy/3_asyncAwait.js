@@ -26,7 +26,9 @@ const { promise1, promise2 } = require('../utils/utilPromises');
  */
 
 // enter your code here
-let asyncPromiseResolve;
+let asyncPromiseResolve = () =>{
+  if
+}
 
 /**
  * Level - Easy
