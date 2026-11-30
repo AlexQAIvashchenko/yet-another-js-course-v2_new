@@ -24,7 +24,14 @@ const someFuncWith2Params = (name, message) => {
 };
 
 // enter your code below
-let greetWithDelay;
+let greetWithDelay = (name, delay, cbFunc) => {
+  console.log('nothing happens for 2 seconds');
+  setTimeout(() => {
+    cbFunc(name, 'Welcome to the callbacks.');
+  }, delay * 1000);
+};
+
+greetWithDelay('Alice', 2, someFuncWith2Params);
 
 module.exports = {
   someFuncWith2Params,

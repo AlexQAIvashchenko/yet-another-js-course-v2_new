@@ -27,7 +27,14 @@
  */
 
 // enter your code below
-let delayedGreeting;
+let delayedGreeting = (name, cbFunctions) => {
+  console.log('nothing happens for 1 seconds');
+  setTimeout(() => {
+    cbFunctions(`Hello, ${name}!`);
+  }, 1000);
+};
+
+delayedGreeting('Bob', (result) => console.log(`Result = ${result}`));
 
 module.exports = {
   delayedGreeting,
