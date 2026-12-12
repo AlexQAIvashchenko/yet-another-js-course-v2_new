@@ -23,7 +23,15 @@
  */
 
 // enter your code below
-let countdown;
+let countdown = (duration, callback) => {
+  console.log(duration);
+  if (duration <= 0) {
+    callback();
+    return;
+  }
+  setTimeout(() => countdown(duration - 1, callback), 1000);
+};
+
 
 module.exports = {
   countdown,

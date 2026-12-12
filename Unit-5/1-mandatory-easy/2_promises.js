@@ -1,4 +1,3 @@
-const { set, reject } = require('lodash');
 const { promise1, promise2 } = require('../utils/utilPromises');
 
 /**
@@ -110,10 +109,15 @@ let task1Func = () => {
 
 task1Func().then((result) => console.log(result));
 
+const someFuncWithParam = (result) => {
+  console.log(`Result = ${result}`);
+};
+
 module.exports = {
   promiseResolve,
   promiseReject,
   fullPromise,
   task1Func,
-  delayedGreetingPromise
+  delayedGreetingPromise,
+  someFuncWithParam
 };

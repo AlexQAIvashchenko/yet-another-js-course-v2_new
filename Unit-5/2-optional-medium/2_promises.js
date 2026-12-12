@@ -10,7 +10,12 @@ const { promise1, promise2 } = require('../utils/utilPromises');
  */
 
 // enter your code here
-let task1Func;
+let task1Func = () =>
+  promise1().then((promise1Result) =>
+    promise2().then((promise2Result) =>
+      `${promise1Result} and ${promise2Result} - successfully resolved`
+    )
+  );
 
 /**
  * Level - Normal
@@ -34,7 +39,13 @@ let task1Func;
  */
 
 // enter your code here
-let greetWithDelayPromise;
+let greetWithDelayPromise = (name, delay) =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      console.log(`Hello, ${name}!`);
+      resolve('Welcome to the promises chains.');
+    }, delay * 1000);
+  });
 
 /**
  * Level - Normal
@@ -46,7 +57,7 @@ let greetWithDelayPromise;
  */
 
 // enter your code here
-let task2Func;
+let task2Func = () => Promise.all([promise1(), promise2()]);
 
 module.exports = {
   task1Func,
