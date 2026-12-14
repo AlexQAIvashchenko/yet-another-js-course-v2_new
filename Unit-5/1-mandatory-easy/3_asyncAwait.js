@@ -26,7 +26,10 @@ const { promise1, promise2 } = require('../utils/utilPromises');
  */
 
 // enter your code here
-let asyncPromiseResolve;
+let asyncPromiseResolve = async () => {
+  const result = await promiseResolve();
+  return `${result} was resolved with async await!`;
+};
 
 /**
  * Level - Easy
@@ -43,7 +46,9 @@ let asyncPromiseResolve;
  */
 
 // enter your code here
-let asyncPromiseAll;
+let asyncPromiseAll = async () => {
+  return await Promise.all([promise1(), promise2()]);
+};
 
 /**
  * Level - Easy
@@ -56,7 +61,10 @@ let asyncPromiseAll;
  */
 
 // enter your code here
-let asyncDelayedGreetingPromise;
+let asyncDelayedGreetingPromise = async (name) => {
+  const result = await delayedGreetingPromise(name);
+  return someFuncWithParam(result);
+};
 
 module.exports = {
   asyncPromiseResolve,

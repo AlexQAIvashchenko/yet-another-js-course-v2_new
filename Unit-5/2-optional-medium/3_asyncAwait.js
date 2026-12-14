@@ -16,7 +16,13 @@ const { promise1, promise2 } = require('../utils/utilPromises');
  */
 
 // enter your code here
-let asyncPromiseReject;
+let asyncPromiseReject = async () => {
+  try {
+    await promiseReject();
+  } catch (reason) {
+    return `${reason} was handled and result returned`;
+  }
+};
 
 /**
  * Level - Normal
@@ -40,7 +46,10 @@ let asyncPromiseReject;
  */
 
 // enter your code here
-let asyncGreetWithDelayPromise;
+let asyncGreetWithDelayPromise = async (name, delay) => {
+  const result = await greetWithDelayPromise(name, delay);
+  console.log(result);
+};
 
 module.exports = {
   asyncPromiseReject,
